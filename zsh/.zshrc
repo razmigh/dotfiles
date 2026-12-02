@@ -61,6 +61,7 @@ alias ers="mix ecto.reset && mix ecto.seed"
 
 alias tmks="tmux kill-server"
 alias tmk='[[ -n "$TMUX" ]] && tmux kill-session'
+alias tmd='[[ -n "$TMUX" ]] && tmux detach-client'
 alias tkl="tmux list-sessions"
 alias tka="tmux attach-session -t"
 
