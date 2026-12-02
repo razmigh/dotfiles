@@ -59,7 +59,10 @@ alias dcd="docker compose down"
 alias ips="iex -S mix phx.server"
 alias ers="mix ecto.reset && mix ecto.seed"
 
-alias tks="tmux kill-server"
+alias tmks="tmux kill-server"
+alias tmk='[[ -n "$TMUX" ]] && tmux kill-session'
+alias tkl="tmux list-sessions"
+alias tka="tmux attach-session -t"
 
 # clipboard: same scripts as tmux/nvim (overrides oh-my-zsh's clipcopy/clippaste)
 if [ -x ~/.local/bin/clip-copy ]; then
