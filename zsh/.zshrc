@@ -62,8 +62,8 @@ alias ers="mix ecto.reset && mix ecto.seed"
 alias tmks="tmux kill-server"
 alias tmk='[[ -n "$TMUX" ]] && tmux kill-session'
 alias tmd='[[ -n "$TMUX" ]] && tmux detach-client'
-alias tkl="tmux list-sessions"
-alias tka="tmux attach-session -t"
+alias tml="tmux list-sessions"
+alias tma="tmux attach-session -t"
 
 # clipboard: same scripts as tmux/nvim (overrides oh-my-zsh's clipcopy/clippaste)
 if [ -x ~/.local/bin/clip-copy ]; then
