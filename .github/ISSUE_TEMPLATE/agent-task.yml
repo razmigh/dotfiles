@@ -1,5 +1,5 @@
 name: Agent task
-description: Work for the Claude ↔ Codex loop. Claude plans and implements, Codex reviews, and you get a draft PR.
+description: Plan, implement and review a task, then open a PR. Defaults to Claude for the work and Codex for reviews.
 body:
   - type: input
     id: base
@@ -7,6 +7,24 @@ body:
       label: Base
       description: Branch to start from and open the PR against. Leave empty for the default branch.
       placeholder: main
+  - type: dropdown
+    id: implementation-agent
+    attributes:
+      label: Planning and implementation agent
+      description: Handles planning, implementation, revisions and fixes for every task in this issue.
+      options:
+        - Claude
+        - Codex
+      default: 0
+  - type: dropdown
+    id: review-agent
+    attributes:
+      label: Review agent
+      description: Reviews every plan and implementation stage, in a separate session from the author.
+      options:
+        - Codex
+        - Claude
+      default: 0
   - type: textarea
     id: prompt
     attributes:
