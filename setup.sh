@@ -385,7 +385,12 @@ install_clipboard() {
     return
   fi
 
-  echo 'No apt/sudo: building xsel from source (needs gcc and libX11 headers)'
+  if ! has gcc || ! echo '#include <X11/Xlib.h>' | gcc -E - >/dev/null 2>&1; then
+    echo '[skip] no root and no gcc/libX11 headers to build xsel (libx11-dev / libX11-devel);'
+    echo '       clip-copy falls back to OSC 52, which is all you need over SSH or headless'
+    return
+  fi
+  echo 'No apt/sudo: building xsel from source'
   local xsel=$LIBS/xsel
   (
     cd $TMP &&
